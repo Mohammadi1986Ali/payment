@@ -1,0 +1,16 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.nexora.software'
+version = '1.0.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
