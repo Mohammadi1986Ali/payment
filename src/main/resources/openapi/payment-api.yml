@@ -1,0 +1,108 @@
+openapi: 3.0.3
+
+info:
+  title: Payment Service API
+  description: API for managing bank account top-up payments.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local environment
+
+tags:
+  - name: Payments
+    description: Payment endpoint operations
+
+paths:
+  /api/v1/payments:
+    post:
+      tags:
+        - Payments
+      operationId: createPayment
+      summary: Create a payment
+      description: Creates a payment to credit a bank account.
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Payment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatePaymentResponse'
+        '400':
+          description: Invalid payment request
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    CreatePaymentRequest:
+      type: object
+      required:
+        - accountId
+        - amount
+        - currency
+      properties:
+        accountId:
+          type: string
+          minLength: 1
+          description: Destination bank account identifier
+          example: "123456789"
+
+        amount:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: Payment amount
+          example: 100.00
+
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          description: ISO 4217 currency code
+          example: EUR
+
+    CreatePaymentResponse:
+      type: object
+      required:
+        - paymentId
+        - accountId
+        - amount
+        - currency
+        - status
+        - createdAt
+      properties:
+        paymentId:
+          type: string
+          format: uuid
+
+        accountId:
+          type: string
+          example: "123456789"
+
+        amount:
+          type: number
+          example: 100.00
+
+        currency:
+          type: string
+          example: EUR
+
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+
+        createdAt:
+          type: string
+          format: date-time
+          example: '2026-01-15T10:30:00Z'
+
+    PaymentStatus:
+      type: string
+      enum:
+        - INITIATED
