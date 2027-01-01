@@ -10,14 +10,14 @@ servers:
     description: Local environment
 
 tags:
-  - name: Payments
+  - name: Payment
     description: Payment endpoint operations
 
 paths:
   /api/v1/payments:
     post:
       tags:
-        - Payments
+        - Payment
       operationId: createPayment
       summary: Create a payment
       description: Creates a payment to credit a bank account.
