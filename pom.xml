@@ -75,8 +75,8 @@
 
                                 <generatorName>spring</generatorName>
 
-                                <apiPackage>com.nexora.software.payment.infrastructure.rest.api</apiPackage>
-                                <modelPackage>com.nexora.software.payment.infrastructure.rest.dto</modelPackage>
+                                <apiPackage>com.nexora.software.payment.infrastructure.web.api</apiPackage>
+                                <modelPackage>com.nexora.software.payment.infrastructure.web.dto</modelPackage>
 
                                 <generateSupportingFiles>false</generateSupportingFiles>
                                 <generateApiTests>false</generateApiTests>

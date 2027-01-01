@@ -52,6 +52,7 @@ components:
         accountId:
           type: string
           minLength: 1
+          pattern: '.*\S.*'
           description: Destination bank account identifier
           example: "123456789"
 
